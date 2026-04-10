@@ -1,0 +1,37 @@
+PRÁCTICA 1: ADMINISTRACIÓN (WEBMIN)
+
+sudo dnf update -y                               # Actualiza los repositorios del sistema.
+sudo dnf install perl perl-Net-SSLeay openssl -y # Instala dependencias necesarias para Webmin.
+wget https://prdownloads.sourceforge.net/webadmin/webmin-2.100-1.noarch.rpm # Descarga el instalador.
+sudo rpm -Uvh webmin-2.100-1.noarch.rpm          # Instala el paquete de Webmin.
+sudo firewall-cmd --add-port=10000/tcp --permanent # Abre el puerto 10000 en el firewall.
+sudo firewall-cmd --reload                       # Aplica los cambios del firewall.
+
+
+==============================================================================
+
+
+PRÁCTICA 2: INFRAESTRUCTURA (TERRAFORM)
+
+sudo dnf install -y dnf-plugins-core             # Instala plugins para manejar repositorios.
+sudo dnf config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo # Agrega repo de Hashicorp.
+sudo dnf install terraform -y                    # Instala el binario de Terraform.
+terraform init                                   # Inicializa el directorio de trabajo y descarga proveedores.
+terraform validate                               # Revisa que la sintaxis del código .tf sea correcta.
+terraform plan                                   # Muestra los cambios que se realizarán en la nube.
+terraform apply                                  # Ejecuta la creación del Droplet en DigitalOcean.
+
+
+===============================================================================
+
+
+PRÁCTICA 3: AUTOMATIZACIÓN (ANSIBLE)
+
+sudo dnf install ansible-core -y                 # Instala el motor de Ansible en el nodo de control.
+ssh-keygen -t rsa                                # Genera el par de llaves (pública y privada).
+ssh-copy-id root@137.184.59.194                  # Envía la llave pública al servidor remoto.
+sudo vi /etc/ansible/hosts                       # Edita el inventario de máquinas a gestionar.
+ansible linux -m ping                            # Prueba la conexión de Ansible con el cliente.
+systemctl stop ssh.socket                        # (En el cliente) Detiene el socket que bloquea SSH.
+systemctl restart ssh                            # (En el cliente) Reinicia el servicio SSH tradicional.
+ufw allow 22/tcp                                 # (En el cliente) Asegura que el puerto 22 esté abierto.
